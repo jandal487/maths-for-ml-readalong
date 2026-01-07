@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it."
+type: software
+title: "maths-for-ml-readalong"
+abstract: "This repository is a structured reading companion to *Mathematics for Machine Learning* by Marc Peter Deisenroth (with co-authors), built to capture durable notes, proofs, and solved exercises. The layout is optimized for note-taking + Git-based progress logging so your learning compounds over time."
+authors:
+  - family-names: "JANDAL"
+    given-names: "AMIR"
+repository-code: "https://github.com/jandal487/maths-for-ml-readalong.git"
+license: "MIT"
+keywords:
+  - "mathematics"
+  - "machine learning"
+  - "notes"
+  - "readalong"
+  - "jupyter"
+references:
+  - type: book
+    title: "Mathematics for Machine Learning"
+    authors:
+      - family-names: "Deisenroth"
+        given-names: "Marc Peter"
+      - family-names: "Faisal"
+        given-names: "A. Aldo"
+      - family-names: "Ong"
+        given-names: "Cheng Soon"
+    year: 2020
+    publisher: "Cambridge University Press"
+    doi: "10.1017/9781108679930"
