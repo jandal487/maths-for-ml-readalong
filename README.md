@@ -6,9 +6,8 @@ This repository is a structured reading companion to *Mathematics for Machine Le
 
 ## Repo Map
 
-- **Chapters:** `chapters/chXX-*/notes/notes.md`, `chapters/chXX-*/exercises/exercises.ipynb` , and `chapters/chXX-*/example_codes/examples.ipynb`
-- **Assets:** `assets/` for diagrams and exported figures
-- **Exercise system:** `exercises/exercise-log.md` + `exercises/mistakes-and-fixes.md`
+- **Chapters:** `chapters/chXX-*/notes/*.ipynb`, `chapters/chXX-*/exercises/*.ipynb` , and `chapters/chXX-*/example_codes/*.ipynb`
+- **Assets:** `assets/` for setup docs, diagrams and exported figures
 
 ---
 
@@ -69,9 +68,9 @@ This repository is a structured reading companion to *Mathematics for Machine Le
 
 ## How to Use This Repo (daily workflow)
 
-- Read a section → capture **definitions/theorems/proofs/intuition** in `chapters/chXX-*/notes.md`.
-- Work problems in `chapters/chXX-*/exercises.ipynb` and update `exercises/exercise-log.md`.
-- Put computational checks or example codes in `chapters/chXX-*/example_codes/examples.ipynb` (e.g., verify gradients, visualize geometry).
+- Read a section → capture **definitions/theorems/proofs/intuition** in `chapters/chXX-*/notes/*.ipynb`.
+- Work problems in `chapters/chXX-*/exercises/*.ipynb`.
+- Put computational checks or example codes in `chapters/chXX-*/example_codes/*.ipynb` (e.g., verify gradients, visualize geometry).
 - Track progress via Git commits (small, frequent, chapter-scoped).
 
 ---
@@ -80,13 +79,105 @@ This repository is a structured reading companion to *Mathematics for Machine Le
 
 - Create the repo locally, initialize Git, add `.gitignore`, and push to GitHub.
 - Create a Python venv, install Jupyter + scientific stack, and register an IPython kernel.
-- Use VS Code (or Jupyter) to run notebooks in `code/notebooks/`.
+- Use VS Code (or Jupyter) to run notebooks.
 - Install extensions: Markdown All in One, Foam, Paste Image
 
 ---
 
-## Quick Links
+### Python 3.12 + Jupyter setup (macOS only)
 
-- Start here: `chapters/ch01-introduction/notes.md`
-- Exercise log: `exercises/exercise-log.md`
-- Mistakes & fixes: `exercises/mistakes-and-fixes.md`
+> **Note (other OS):** follow the official Python + venv docs for your platform.
+
+#### 1) Verify you’re using Python 3.12
+
+```bash
+python3.12 --version
+```
+
+#### 2) Create a virtual environment in `.venv`
+
+From the repo root:
+
+```bash
+python3.12 -m venv .venv
+```
+
+#### 3) Activate the venv
+
+```bash
+source .venv/bin/activate
+```
+
+#### 4) Upgrade `pip`
+
+```bash
+python -m pip install --upgrade pip
+```
+
+---
+
+## Install dependencies + create `requirements.txt`
+
+### 5) Install the packages you need
+
+```bash
+pip install jupyter ipykernel numpy matplotlib scipy pandas sympy
+```
+
+### 6) Create `requirements.txt`
+
+```bash
+pip freeze > requirements.txt
+```
+
+---
+
+## Recreate the venv from `requirements.txt` (clean install)
+
+If you want to rebuild the environment from scratch:
+
+### 7) Remove the old venv
+
+```bash
+deactivate
+rm -rf .venv
+```
+
+### 8) Create + activate a fresh venv
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+```
+
+### 9) Install from `requirements.txt`
+
+```bash
+pip install -r requirements.txt
+```
+
+### 10) Register an IPython kernel (recommended for VS Code)
+
+```bash
+python -m ipykernel install --user --name mml-py312 --display-name "Python (mml-py312)"
+```
+
+---
+
+## Run Jupyter
+
+### Run classic Notebook
+
+```bash
+jupyter notebook
+```
+
+### Run JupyterLab
+
+```bash
+jupyter lab
+```
+
+(Stop the server with `Ctrl+C` in the terminal.)
+
