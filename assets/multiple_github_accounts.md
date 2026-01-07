@@ -1,7 +1,3 @@
-Here is a clean, professionally structured guide you can save as a `README.md` or `GITHUB_SETUP.md` in your repository.
-
----
-
 # Managing Multiple GitHub Accounts on macOS
 
 This guide explains how to configure a Mac to handle a **Work** GitHub account as the default and a **Personal** account as a manual secondary option using SSH keys.
@@ -108,5 +104,3 @@ To test if your Mac is correctly identifying you for both accounts:
 * `ssh -T git@mygithub.com` (Should show Personal username)
 
 ---
-
-**Is there anything else you'd like to add to this documentation, or are you all set?**
