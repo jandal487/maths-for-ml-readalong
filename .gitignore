@@ -3,9 +3,11 @@
 Thumbs.db
 
 # --- Obsidian ---
-.obsidian/workspace*
-.obsidian/cache
-.obsidian/plugins/**/data.json
+# Ignore the workspace layout to avoid constant sync conflicts
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+# Ignore the cache
+.obsidian/cache/
 
 # --- Python ---
 .venv/

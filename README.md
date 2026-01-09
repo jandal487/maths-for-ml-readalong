@@ -1,6 +1,6 @@
-# Mathematics of Machine Learning — Read-along
+# Mathematics for Machine Learning — Read-along
 
-This repository is a structured reading companion to *Mathematics for Machine Learning* by Marc Peter Deisenroth (with co-authors), built to capture durable notes, proofs, and solved exercises. The layout is optimized for note-taking + Git-based progress logging so your learning compounds over time.
+This repository is a structured reading companion to *Mathematics for Machine Learning* by Marc Peter Deisenroth (with co-authors), built to capture durable notes, proofs, and solved exercises. The layout is optimized for Obsidian note-taking + Git-based progress logging so your learning compounds over time.
 
 ---
 
@@ -84,14 +84,14 @@ This repository is a structured reading companion to *Mathematics for Machine Le
 
 ---
 
-### Python 3.12 + Jupyter setup (macOS only)
+### Python + Jupyter setup (macOS only)
 
 > **Note (other OS):** follow the official Python + venv docs for your platform.
 
-#### 1) Verify you’re using Python 3.12
+#### 1) Verify you’re using Python
 
 ```bash
-python3.12 --version
+python --version
 ```
 
 #### 2) Create a virtual environment in `.venv`
@@ -99,7 +99,7 @@ python3.12 --version
 From the repo root:
 
 ```bash
-python3.12 -m venv .venv
+python -m venv .venv
 ```
 
 #### 3) Activate the venv
@@ -116,15 +116,15 @@ python -m pip install --upgrade pip
 
 ---
 
-## Install dependencies + create `requirements.txt`
+## Install dependencies from `requirements.txt`
 
 ### 5) Install the packages you need
 
 ```bash
-pip install jupyter ipykernel numpy matplotlib scipy pandas sympy
+pip install -r requirements.txt
 ```
 
-### 6) Create `requirements.txt`
+### 6) Create `requirements.txt` after new package installations
 
 ```bash
 pip freeze > requirements.txt
@@ -143,17 +143,12 @@ deactivate
 rm -rf .venv
 ```
 
-### 8) Create + activate a fresh venv
+### 8) Create + activate a fresh venv + install packages
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-```
-
-### 9) Install from `requirements.txt`
-
-```bash
 pip install -r requirements.txt
 ```
 
